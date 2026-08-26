@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Business Management Suite v2.0</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22'
+                        },
+                        dark: {
+                            900: '#0b0f19',
+                            800: '#111827',
+                            700: '#1f2937',
+                            600: '#374151'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #07090e;
+            color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        .btn-active:active {
+            transform: scale(0.96);
+        }
+
+        /* Modern Dark Glassmorphism */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-glow {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15);
+        }
+
+        /* 3D Motion & Card Effects */
+        .card-3d {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-3d:hover {
+            transform: translateY(-4px) rotateX(2deg) scale(1.01);
+        }
+
+        /* Hide scrollbars */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Keyframe Animations */
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.6)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 25px rgba(52, 211, 153, 0.9)); }
+        }
+
+        @keyframes popUp {
+            from { transform: translateY(30px) scale(0.92); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-logo {
+            animation: logoPulse 2.5s ease-in-out infinite;
+        }
+
+        .animate-pop {
+            animation: popUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .header-bg-dark {
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 60%, #09111e 100%);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        select option {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            padding: 10px;
+        }
+
+        option.opt-emerald { color: #34d399 !important; }
+        option.opt-amber { color: #fbbf24 !important; }
+        option.opt-rose { color: #f87171 !important; }
+        option.opt-sky { color: #38bdf8 !important; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-24 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- 1. ANIMATED INITIAL SPLASH SCREEN OVERLAY -->
+    <div id="splashScreen" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-500">
+        <div class="relative mb-6">
+            <div class="w-28 h-28 rounded-3xl bg-emerald-950/80 border-2 border-emerald-500/40 flex items-center justify-center text-emerald-400 text-5xl animate-logo shadow-2xl">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="absolute -inset-2 bg-emerald-500/20 rounded-3xl blur-xl -z-10 animate-pulse"></div>
+        </div>
+        <h1 class="text-3xl font-black text-white tracking-tight">Business System</h1>
+        <p class="text-xs text-emerald-400 font-semibold tracking-widest uppercase mt-2">Smart Business Suite v2.0</p>
+        <p class="text-slate-400 text-xs mt-4 max-w-xs">Welcome! Manage your sales, purchases, expenses, and debts easily.</p>
+        
+        <div class="mt-8 flex items-center gap-2 text-emerald-500 text-xs font-bold animate-pulse">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <span>Loading system...</span>
+        </div>
+    </div>
+
+    <!-- 2. LOGIN / USER SETUP MODAL -->
+    <div id="loginModal" class="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 w-full max-w-sm shadow-2xl animate-pop space-y-5">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 mx-auto flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+                <h2 class="text-xl font-black text-white">Login to System</h2>
+                <p class="text-xs text-slate-400">Please enter your name and business name to proceed.</p>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Your Name</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-500"></i>
+                        <input type="text" id="loginUsername" placeholder="e.g. Alex, Anna..." class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Business / Store Name</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-store absolute left-3.5 top-3.5 text-slate-500"></i>
+                        <input type="text" id="loginStoreName" placeholder="e.g. APEX ENTERPRISE..." class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" required>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl shadow-lg shadow-emerald-950/50 btn-active flex items-center justify-center gap-2 text-sm">
+                        <span>Get Started</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER FRAME -->
+    <div id="appContainer" class="max-w-md mx-auto min-h-screen bg-slate-950 shadow-2xl relative flex flex-col border-x border-slate-900">
+
+        <!-- TOP HEADER BAR -->
+        <header class="bg-slate-900/90 backdrop-blur-md px-4 pt-4 pb-3 flex justify-between items-center sticky top-0 z-30 border-b border-slate-800/80">
+            <div class="flex items-center gap-3">
+                <div id="userAvatar" class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-emerald-400 text-slate-950 font-black flex items-center justify-center text-lg shadow-md border border-emerald-300/30">
+                    U
+                </div>
+                <div>
+                    <h2 id="headerUserName" class="text-xs font-bold text-white flex items-center gap-1.5">
+                        <span>Welcome, Loading...</span>
+                        <i class="fa-solid fa-circle-check text-emerald-400 text-[10px]"></i>
+                    </h2>
+                    <div onclick="openStoreSelectorModal()" class="flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2 py-0.5 rounded-lg cursor-pointer hover:bg-emerald-900/40 transition mt-0.5">
+                        <i class="fa-solid fa-store text-[10px]"></i>
+                        <span id="headerStoreName">MY BUSINESS</span>
+                        <i class="fa-solid fa-chevron-down text-[9px] ml-0.5 text-emerald-500"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openNotificationModal()" class="w-9 h-9 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-300 hover:text-white flex items-center justify-center text-xs btn-active relative">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notifBadgePing" class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping hidden"></span>
+                    <span id="notifBadgeDot" class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full hidden"></span>
+                </button>
+                <button onclick="promptLogout()" title="Change User / Logout" class="w-9 h-9 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-400 hover:text-rose-400 flex items-center justify-center text-xs btn-active">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- VIEW 1: DASHBOARD (HOME) -->
+        <div id="viewDashboard" class="view-screen p-4 space-y-5 flex-1">
+            
+            <!-- Date Filter Pills -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar py-1">
+                <button onclick="setPeriod('today')" id="btn-today" class="period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-md shadow-emerald-950 border border-emerald-500/40 transition">Today</button>
+                <button onclick="setPeriod('week')" id="btn-week" class="period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-emerald-400 border border-emerald-950 hover:bg-slate-800 transition">This Week</button>
+                <button onclick="setPeriod('month')" id="btn-month" class="period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-emerald-400 border border-emerald-950 hover:bg-slate-800 transition">This Month</button>
+                <button onclick="setPeriod('year')" id="btn-year" class="period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-emerald-400 border border-emerald-950 hover:bg-slate-800 transition">This Year</button>
+            </div>
+
+            <!-- MAIN DASHBOARD SUMMARY CARD -->
+            <div class="header-bg-dark text-white rounded-3xl p-5 text-center shadow-2xl relative overflow-hidden border border-emerald-500/30 card-3d">
+                <div class="absolute -right-8 -top-8 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[11px] font-bold tracking-widest uppercase text-emerald-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-wallet"></i> Total Sales
+                        </span>
+                        <span id="periodBadgeText" class="text-[10px] bg-emerald-950 border border-emerald-800 text-emerald-300 font-bold px-2 py-0.5 rounded-md">TODAY</span>
+                    </div>
+
+                    <h1 id="statTotalSales" class="text-3xl font-black my-2 tracking-tight text-white drop-shadow-md">0.00</h1>
+                    <span class="text-[10px] text-emerald-300/80 font-semibold tracking-wider">TZS / CURRENCY</span>
+                    
+                    <!-- Sub Stats Row -->
+                    <div class="grid grid-cols-2 gap-2 bg-slate-950/60 backdrop-blur-md rounded-2xl p-3 my-3 text-xs font-medium border border-slate-800/80">
+                        <div class="flex flex-col items-center">
+                            <span class="text-slate-400 text-[10px] uppercase font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-boxes-packing text-amber-400"></i> Purchases
+                            </span>
+                            <span id="statTotalPurchases" class="text-white font-extrabold mt-1 text-xs">0.00</span>
+                        </div>
+                        <div class="flex flex-col items-center border-l border-slate-800">
+                            <span class="text-slate-400 text-[10px] uppercase font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-receipt text-rose-400"></i> Expenses
+                            </span>
+                            <span id="statTotalExpenses" class="text-white font-extrabold mt-1 text-xs">0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Record Sales Big Action Button -->
+                    <button onclick="switchView('recordSales')" 
+                        class="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-black py-3.5 px-5 rounded-2xl shadow-xl shadow-emerald-950/80 transition btn-active flex items-center justify-center gap-2 text-sm border border-emerald-300/40">
+                        <i class="fa-solid fa-cart-shopping text-slate-950"></i>
+                        <span>Record New Sale</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- BUSINESS RELATIONSHIPS -->
+            <div class="space-y-2.5">
+                <h3 class="text-xs font-black text-slate-400 uppercase tracking-wider px-1 flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-group text-emerald-400"></i>
+                    <span>Business Relationships</span>
+                </h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <!-- Clients Card -->
+                    <div onclick="openClientsModal()" class="glass-card p-3.5 rounded-2xl hover:border-emerald-500/40 transition cursor-pointer btn-active flex gap-3 items-center card-3d">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center font-bold text-sm shrink-0">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h4 class="font-bold text-white text-xs">Clients</h4>
+                            <p id="clientCountText" class="text-[10px] text-slate-400 truncate mt-0.5">0 Registered</p>
+                        </div>
+                    </div>
+
+                    <!-- Suppliers Card -->
+                    <div onclick="openSuppliersModal()" class="glass-card p-3.5 rounded-2xl hover:border-emerald-500/40 transition cursor-pointer btn-active flex gap-3 items-center card-3d">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center font-bold text-sm shrink-0">
+                            <i class="fa-solid fa-truck-field"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h4 class="font-bold text-white text-xs">Suppliers</h4>
+                            <p id="supplierCountText" class="text-[10px] text-slate-400 truncate mt-0.5">0 Registered</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debts Card -->
+                <div onclick="switchView('debts')" class="bg-amber-950/30 border border-amber-500/30 p-3.5 rounded-2xl hover:border-amber-500/60 transition cursor-pointer btn-active flex items-center justify-between card-3d">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold text-base">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-amber-200 text-xs">Debts Hub</h4>
+                            <p class="text-[10px] text-amber-400/80 mt-0.5">Receivables vs Payables</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="dashDebtCountBadge" class="text-[10px] font-bold bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full">0 Active</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-amber-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SALES & PURCHASES QUICK REPORTS -->
+            <div class="space-y-2.5">
+                <h3 class="text-xs font-black text-slate-400 uppercase tracking-wider px-1 flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-column text-emerald-400"></i>
+                    <span>Sales & Purchase Reports</span>
+                </h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <!-- Sales Report Card -->
+                    <div onclick="openSalesReportDetail()" class="bg-emerald-950/60 border border-emerald-500/30 text-white p-4 rounded-2xl shadow-md cursor-pointer btn-active flex flex-col justify-between min-h-[105px] card-3d">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-md font-bold uppercase">Sales</span>
+                            <i class="fa-solid fa-chart-line text-lg text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-sm text-white mt-2">Sales Report</h4>
+                            <p class="text-[10px] text-emerald-300/80 mt-0.5 flex items-center gap-1">
+                                View all sales <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Purchases Report Card -->
+                    <div onclick="openPurchasesReportDetail()" class="bg-amber-950/40 border border-amber-500/30 text-white p-4 rounded-2xl shadow-md cursor-pointer btn-active flex flex-col justify-between min-h-[105px] card-3d">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-md font-bold uppercase">Purchases</span>
+                            <i class="fa-solid fa-boxes-packing text-lg text-amber-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-sm text-white mt-2">Purchases Report</h4>
+                            <p class="text-[10px] text-amber-300/80 mt-0.5 flex items-center gap-1">
+                                View purchases <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OTHER REPORTS -->
+            <div class="space-y-2.5">
+                <h3 class="text-xs font-black text-slate-400 uppercase tracking-wider px-1">Other Reports</h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <!-- Products Report Card -->
+                    <div onclick="switchView('inventory')" class="glass-card p-4 rounded-2xl shadow-sm cursor-pointer btn-active flex flex-col justify-between min-h-[100px] border-l-4 border-l-sky-500 card-3d">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-md font-bold uppercase">Stock</span>
+                            <i class="fa-solid fa-boxes-stacked text-lg text-sky-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white mt-1">Product Inventory</h4>
+                            <p class="text-[10px] text-slate-400 mt-0.5">Check inventory</p>
+                        </div>
+                    </div>
+
+                    <!-- Expenses Report Card -->
+                    <div onclick="switchView('expenses')" class="glass-card p-4 rounded-2xl shadow-sm cursor-pointer btn-active flex flex-col justify-between min-h-[100px] border-l-4 border-l-rose-500 card-3d">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-md font-bold uppercase">Expenses</span>
+                            <i class="fa-solid fa-receipt text-lg text-rose-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white mt-1">Expense Report</h4>
+                            <p class="text-[10px] text-slate-400 mt-0.5">All business expenses</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Reports Big Card -->
+                <div onclick="switchView('reports')" class="bg-indigo-950/50 border border-indigo-500/30 p-4 rounded-2xl shadow-md cursor-pointer btn-active flex items-center justify-between card-3d">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-lg">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Reports Hub</h4>
+                            <p class="text-[11px] text-indigo-300/80">Profit/Loss, Cash Flow, etc.</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-sm text-indigo-400"></i>
+                </div>
+            </div>
+
+            <!-- Help & Settings / Reset Data -->
+            <div class="glass-card rounded-2xl p-4 text-center space-y-2 border border-slate-800">
+                <h4 class="text-xs font-bold text-slate-300">Help & Settings</h4>
+                <p class="text-[11px] text-slate-400">Want to start fresh with new data or reset existing data?</p>
+                <div class="flex justify-center gap-2 pt-1">
+                    <button onclick="confirmResetData()" class="px-3 py-1.5 bg-rose-950/80 hover:bg-rose-900 border border-rose-800 text-rose-300 rounded-xl text-xs font-bold flex items-center gap-1.5 btn-active">
+                        <i class="fa-solid fa-trash-arrow-up"></i> Reset Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: RECORD SALES SCREEN -->
+        <div id="viewRecordSales" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <button onclick="switchView('dashboard')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="font-black text-base text-white">Record New Sale</h2>
+            </div>
+
+            <form onsubmit="saveNewSale(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Client (Optional)</label>
+                    <select id="saleClientInput" class="w-full p-3 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-emerald-500">
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Sale Date</label>
+                    <input type="date" id="saleDateInput" class="w-full p-3 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-emerald-500">
+                </div>
+
+                <div class="border-t border-b border-slate-800 py-3 space-y-2">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-cart-flatbed text-emerald-400"></i> Selected Items
+                        </span>
+                        <span id="selectedItemCountBadge" class="text-[11px] bg-slate-800 text-emerald-400 border border-slate-700 px-2 py-0.5 rounded-full font-bold">0 Items</span>
+                    </div>
+
+                    <div id="saleBasketContainer" class="space-y-2 my-2">
+                        <p id="emptyBasketText" class="text-center py-6 text-slate-500">
+                            No items selected yet.<br><span class="text-[10px] text-slate-600">Click "Select Item" to start.</span>
+                        </p>
+                    </div>
+
+                    <div class="space-y-2 pt-1">
+                        <button type="button" onclick="openProductSelectorModal()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 btn-active shadow-md">
+                            <i class="fa-solid fa-plus text-xs"></i> Select Product / Service
+                        </button>
+                        <button type="button" onclick="switchView('addProduct')" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold rounded-xl flex items-center justify-center gap-1.5 border border-amber-500/30 btn-active">
+                            <i class="fa-solid fa-bolt text-xs"></i> Register New Product Fast
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-2 bg-slate-900 p-4 rounded-2xl border border-slate-800">
+                    <div class="flex justify-between text-slate-400">
+                        <span>Subtotal</span>
+                        <span id="saleSubtotalText" class="font-bold text-white">0.00 TZS</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>Discount</span>
+                        <span id="saleDiscountText" class="font-bold text-emerald-400">0.00 TZS</span>
+                    </div>
+                    <div class="flex justify-between text-white font-black text-sm border-t border-slate-800 pt-2">
+                        <span>Grand Total</span>
+                        <span id="saleGrandTotalText" class="text-emerald-400 text-base">0.00 TZS</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block font-bold text-slate-300">Payment Method</label>
+                    <select id="salePayMethod" class="w-full p-3 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none font-medium">
+                        <option value="Cash" class="opt-emerald">💵 Cash</option>
+                        <option value="Mobile Money" class="opt-emerald">📱 Mobile Money (M-Pesa / TigoPesa)</option>
+                        <option value="Bank" class="opt-sky">🏦 Bank Transfer</option>
+                    </select>
+
+                    <div class="grid grid-cols-2 gap-2 pt-2">
+                        <button type="button" id="btnPayUnpaid" onclick="setPaymentStatus('unpaid')" class="py-3 font-bold rounded-xl border border-amber-500/40 text-amber-400 bg-amber-950/40 btn-active flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-clock-rotate-left text-xs"></i>
+                            <span>Unpaid (Credit)</span>
+                        </button>
+                        <button type="button" id="btnPayPaid" onclick="setPaymentStatus('paid')" class="py-3 font-bold rounded-xl bg-emerald-600 text-white btn-active shadow-md flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-circle-check text-xs"></i>
+                            <span>Paid</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-4 rounded-xl text-sm shadow-xl btn-active mt-4 border border-emerald-400/40">
+                    Save Sale
+                </button>
+            </form>
+        </div>
+
+        <!-- VIEW 3: PRODUCT INVENTORY SCREEN -->
+        <div id="viewInventory" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <button onclick="switchView('dashboard')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <h2 class="font-black text-base text-white">Stock Inventory</h2>
+                </div>
+                <button onclick="switchView('addProduct')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow-md">
+                    <i class="fa-solid fa-plus text-xs"></i> Add Product
+                </button>
+            </div>
+
+            <div class="bg-slate-900 border border-emerald-500/30 text-white p-4 rounded-2xl shadow-lg space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Stock Summary</span>
+                    <i class="fa-solid fa-boxes-stacked text-emerald-400"></i>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-1 text-xs border-t border-slate-800">
+                    <div>
+                        <span class="text-slate-400 text-[10px] block">Items Count</span>
+                        <span id="invCountText" class="font-extrabold text-sm text-white">0</span>
+                    </div>
+                    <div class="border-l border-slate-800 pl-2">
+                        <span class="text-slate-400 text-[10px] block">Cost Value</span>
+                        <span id="invPurchaseValText" class="font-extrabold text-xs text-amber-400">0.00</span>
+                    </div>
+                    <div class="border-l border-slate-800 pl-2">
+                        <span class="text-slate-400 text-[10px] block">Sales Value</span>
+                        <span id="invSellingValText" class="font-extrabold text-xs text-emerald-400">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-500 text-xs"></i>
+                <input type="text" id="inventorySearch" onkeyup="filterInventoryList()" placeholder="Search product or service..." class="w-full pl-9 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white outline-none focus:border-emerald-500">
+            </div>
+
+            <div id="inventoryList" class="space-y-2.5">
+            </div>
+        </div>
+
+        <!-- VIEW 4: EXPENSES REPORT SCREEN -->
+        <div id="viewExpenses" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <button onclick="switchView('dashboard')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <h2 class="font-black text-base text-white">Expense Report</h2>
+                </div>
+                <button onclick="switchView('addExpense')" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-2 rounded-xl text-xs flex items-center gap-1 shadow-md">
+                    <i class="fa-solid fa-plus text-xs"></i> Record Expense
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-slate-900 p-3.5 rounded-2xl border border-slate-800">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase block">Expense Count</span>
+                    <span id="expCountText" class="text-lg font-black text-white">0</span>
+                </div>
+                <div class="bg-rose-950/40 p-3.5 rounded-2xl border border-rose-500/30">
+                    <span class="text-[10px] text-rose-300 font-bold uppercase block">Grand Total</span>
+                    <span id="expSumText" class="text-base font-black text-rose-400">0.00 TZS</span>
+                </div>
+            </div>
+
+            <div id="expensesList" class="space-y-2">
+            </div>
+        </div>
+
+        <!-- VIEW 5: REPORTS HUB -->
+        <div id="viewReports" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <button onclick="switchView('dashboard')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div>
+                    <h2 class="font-black text-base text-white">Business Reports</h2>
+                    <p class="text-[10px] text-slate-400">Analyze your business performance</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div onclick="openCashFlowModal()" class="glass-card border-amber-500/30 text-white p-4 rounded-2xl shadow-md space-y-3 flex flex-col justify-between cursor-pointer card-3d">
+                    <div>
+                        <i class="fa-solid fa-sack-dollar text-2xl text-amber-400 mb-2"></i>
+                        <h4 class="font-black text-sm text-white">Cash Flow</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Inflow and outflow of cash</p>
+                    </div>
+                    <button class="text-left text-xs font-bold text-amber-400 flex items-center gap-1 mt-2">
+                        Open Report <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <div onclick="openProfitLossModal()" class="glass-card border-emerald-500/30 text-white p-4 rounded-2xl shadow-md space-y-3 flex flex-col justify-between cursor-pointer card-3d">
+                    <div>
+                        <i class="fa-solid fa-chart-line text-2xl text-emerald-400 mb-2"></i>
+                        <h4 class="font-black text-sm text-white">Profit & Loss</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Net profit evaluation</p>
+                    </div>
+                    <button class="text-left text-xs font-bold text-emerald-400 flex items-center gap-1 mt-2">
+                        Open Report <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <div onclick="openSalesReportDetail()" class="glass-card border-emerald-500/30 text-white p-4 rounded-2xl shadow-md space-y-3 flex flex-col justify-between cursor-pointer card-3d">
+                    <div>
+                        <i class="fa-solid fa-cart-shopping text-2xl text-emerald-400 mb-2"></i>
+                        <h4 class="font-black text-sm text-white">All Sales</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">List of sales receipts</p>
+                    </div>
+                    <button class="text-left text-xs font-bold text-emerald-400 flex items-center gap-1 mt-2">
+                        Open Report <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <div onclick="openPurchasesReportDetail()" class="glass-card border-amber-500/30 text-white p-4 rounded-2xl shadow-md space-y-3 flex flex-col justify-between cursor-pointer card-3d">
+                    <div>
+                        <i class="fa-solid fa-boxes-packing text-2xl text-amber-400 mb-2"></i>
+                        <h4 class="font-black text-sm text-white">Purchases</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">List of purchased goods</p>
+                    </div>
+                    <button class="text-left text-xs font-bold text-amber-400 flex items-center gap-1 mt-2">
+                        Open Report <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 6: DEBTS SCREEN -->
+        <div id="viewDebts" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <button onclick="switchView('dashboard')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <h2 class="font-black text-base text-white">Debts Hub</h2>
+                </div>
+                <button onclick="switchView('addDebt')" class="bg-amber-600 hover:bg-amber-500 text-slate-950 font-black px-3 py-2 rounded-xl text-xs flex items-center gap-1 shadow-md">
+                    <i class="fa-solid fa-plus text-xs"></i> Record Debt
+                </button>
+            </div>
+
+            <div id="debtsListContainer" class="space-y-2.5">
+            </div>
+        </div>
+
+        <!-- VIEW 7: FULL-PAGE FORM FOR ADD PRODUCT / SERVICE -->
+        <div id="viewAddProduct" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <button onclick="switchView('inventory')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="font-black text-base text-white">Register New Product / Service</h2>
+            </div>
+            <form onsubmit="saveNewProduct(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Product / Service Name</label>
+                    <input type="text" id="newProdName" placeholder="e.g. Leather Handbag, Shoes..." class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-emerald-500" required>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1.5">Cost Price (Buying)</label>
+                        <input type="number" id="newProdCost" placeholder="0" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-emerald-500" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1.5">Selling Price</label>
+                        <input type="number" id="newProdSell" placeholder="0" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-emerald-500" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Initial Stock Quantity</label>
+                    <input type="number" id="newProdStock" value="10" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-emerald-500" required>
+                </div>
+                <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl mt-4 text-sm shadow-xl btn-active">
+                    Save Product
+                </button>
+            </form>
+        </div>
+
+        <!-- VIEW 8: FULL-PAGE FORM FOR ADD EXPENSE -->
+        <div id="viewAddExpense" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <button onclick="switchView('expenses')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="font-black text-base text-white">Record Expense</h2>
+            </div>
+            <form onsubmit="saveNewExpense(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Expense Category</label>
+                    <select id="newExpCat" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none font-semibold">
+                        <option value="Electricity / Power" class="opt-rose">⚡ Electricity / Power</option>
+                        <option value="Store Rent" class="opt-rose">🏠 Store Rent</option>
+                        <option value="Transport & Fare" class="opt-rose">🚗 Transport & Fare</option>
+                        <option value="Food & Phone" class="opt-rose">🍲 Food & Phone</option>
+                        <option value="Staff Salaries" class="opt-rose">👥 Staff Salaries</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Amount (TZS)</label>
+                    <input type="number" id="newExpAmount" placeholder="0" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-rose-500" required>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Additional Details</label>
+                    <input type="text" id="newExpDetails" placeholder="Description..." class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none">
+                </div>
+                <button type="submit" class="w-full py-4 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl mt-4 text-sm shadow-lg shadow-rose-950/50 btn-active">
+                    Save Expense
+                </button>
+            </form>
+        </div>
+
+        <!-- VIEW 9: FULL-PAGE FORM FOR ADD PURCHASE -->
+        <div id="viewAddPurchase" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <button onclick="switchView('dashboard')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="font-black text-base text-white">Record Stock Purchase</h2>
+            </div>
+            <form onsubmit="saveNewPurchase(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Supplier</label>
+                    <select id="newPurSupplier" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none">
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Cargo / Item Description</label>
+                    <input type="text" id="newPurItem" placeholder="e.g. Handbag Cargo (x20)" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-amber-500" required>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Total Cost Amount (TZS)</label>
+                    <input type="number" id="newPurTotal" placeholder="0" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-amber-500" required>
+                </div>
+                <button type="submit" class="w-full py-4 bg-amber-600 hover:bg-amber-500 text-slate-950 font-black rounded-xl mt-4 text-sm shadow-lg btn-active">
+                    Save Purchase
+                </button>
+            </form>
+        </div>
+
+        <!-- VIEW 10: FULL-PAGE FORM FOR ADD PRODUCTION -->
+        <div id="viewAddProduction" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <button onclick="switchView('dashboard')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="font-black text-base text-white">Record Production</h2>
+            </div>
+            <form onsubmit="saveNewProduction(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Produced Item Name</label>
+                    <input type="text" id="newProdItem" placeholder="e.g. Manufactured Bags..." class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-sky-500" required>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1.5">Quantity Produced</label>
+                        <input type="number" id="newProdQty" value="10" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-sky-500" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1.5">Production Cost</label>
+                        <input type="number" id="newProdCost" placeholder="0" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none focus:border-sky-500" required>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-4 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl mt-4 text-sm shadow-lg btn-active">
+                    Save Production
+                </button>
+            </form>
+        </div>
+
+        <!-- VIEW 11: FULL-PAGE FORM FOR ADD DEBT -->
+        <div id="viewAddDebt" class="view-screen p-4 space-y-4 flex-1 hidden">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+                <button onclick="switchView('debts')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 flex items-center justify-center text-sm btn-active">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="font-black text-base text-white">Record New Debt</h2>
+            </div>
+            <form onsubmit="saveNewDebt(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Person / Business Name</label>
+                    <input type="text" id="newDebtPerson" placeholder="e.g. John Doe, Apex Store" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none" required>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Debt Type</label>
+                    <select id="newDebtType" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none font-semibold">
+                        <option value="Receivable (Owes us)" class="opt-emerald">🟢 Receivable (They owe us)</option>
+                        <option value="Payable (We owe)" class="opt-rose">🔴 Payable (We owe them)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1.5">Debt Amount (TZS)</label>
+                    <input type="number" id="newDebtAmount" placeholder="0" class="w-full p-3.5 border border-slate-800 rounded-xl bg-slate-900 text-white outline-none" required>
+                </div>
+                <button type="submit" class="w-full py-4 bg-amber-600 hover:bg-amber-500 text-slate-950 font-black rounded-xl mt-4 text-sm shadow-lg shadow-amber-950/50 btn-active">
+                    Save Debt Record
+                </button>
+            </form>
+        </div>
+
+        <!-- FLOATING RECORD SPEED DIAL MENU OVERLAY -->
+        <div id="speedDialOverlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-40 hidden flex flex-col justify-end p-4 animate-pop">
+            <div class="bg-slate-900 rounded-3xl p-4 shadow-2xl max-w-xs mx-auto w-full space-y-2 mb-16 border border-slate-800">
+                <div class="text-xs font-extrabold text-slate-400 uppercase tracking-wider px-2 py-1 border-b border-slate-800 flex justify-between items-center">
+                    <span>Choose Action</span>
+                    <i class="fa-solid fa-bolt text-emerald-400"></i>
+                </div>
+                
+                <button onclick="closeSpeedDial(); switchView('addProduct');" class="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-800 transition text-slate-200 font-bold text-xs">
+                    <span>1. Register Product / Service</span>
+                    <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm border border-emerald-500/30">
+                        <i class="fa-solid fa-cart-plus"></i>
+                    </div>
+                </button>
+
+                <button onclick="closeSpeedDial(); switchView('addExpense');" class="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-800 transition text-slate-200 font-bold text-xs">
+                    <span>2. Record Expense</span>
+                    <div class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-sm border border-rose-500/30">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                </button>
+
+                <button onclick="closeSpeedDial(); switchView('addProduction');" class="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-800 transition text-slate-200 font-bold text-xs">
+                    <span>3. Record Production</span>
+                    <div class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm border border-sky-500/30">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                </button>
+
+                <button onclick="closeSpeedDial(); switchView('addPurchase');" class="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-800 transition text-slate-200 font-bold text-xs">
+                    <span>4. Record Cargo Purchase</span>
+                    <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm border border-amber-500/30">
+                        <i class="fa-solid fa-boxes-packing"></i>
+                    </div>
+                </button>
+
+                <button onclick="closeSpeedDial(); switchView('recordSales');" class="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-slate-950 font-black text-xs shadow-lg">
+                    <span>5. Record New Sale</span>
+                    <div class="w-8 h-8 rounded-xl bg-slate-950 text-emerald-400 flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- FLOATING RECORD BUTTON (FAB) -->
+        <div class="fixed bottom-16 left-1/2 -translate-x-1/2 z-40">
+            <button onclick="toggleSpeedDial()" id="btnFab" class="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-black px-6 py-3 rounded-full shadow-2xl shadow-emerald-950 flex items-center gap-2 text-xs transition btn-active border-2 border-slate-900 neon-glow">
+                <i id="fabIcon" class="fa-solid fa-plus text-sm"></i>
+                <span id="fabText">Record</span>
+            </button>
+        </div>
+
+        <!-- BOTTOM NAVIGATION TAB BAR -->
+        <nav class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 z-30 max-w-md mx-auto flex justify-around py-2.5">
+            <button onclick="switchView('dashboard')" class="flex flex-col items-center gap-1 text-emerald-400">
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[9px] font-bold">Home</span>
+            </button>
+            <button onclick="switchView('inventory')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-400">
+                <i class="fa-solid fa-boxes-stacked text-base"></i>
+                <span class="text-[9px] font-bold">Stock</span>
+            </button>
+            <div class="w-12"></div> <!-- Spacer for FAB -->
+            <button onclick="switchView('reports')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-400">
+                <i class="fa-solid fa-chart-pie text-base"></i>
+                <span class="text-[9px] font-bold">Reports</span>
+            </button>
+            <button onclick="switchView('debts')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-400">
+                <i class="fa-solid fa-wallet text-base"></i>
+                <span class="text-[9px] font-bold">Debts</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- GENERAL PURPOSE MODAL CONTAINER -->
+    <div id="generalModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-sm max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+            <div class="p-4 bg-slate-900 border-b border-slate-800 flex justify-between items-center">
+                <h3 id="modalHeaderTitle" class="font-extrabold text-white text-sm">Title</h3>
+                <button onclick="closeGeneralModal()" class="w-7 h-7 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modalHeaderBody" class="p-4 overflow-y-auto space-y-3 text-xs">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initial Default DB Structure
+        const initialDB = {
+            currentUser: "",
+            currentStore: "",
+            sales: [
+                { id: 1, date: "2026-08-25", client: "Standard Client", items: "HANDBAG x2", total: 60000, paid: true, payMethod: "Mobile Money" },
+                { id: 2, date: "2026-08-24", client: "Regular Customer", items: "WALLET x1", total: 45000, paid: true, payMethod: "Cash" },
+                { id: 3, date: "2026-08-20", client: "Grace Shop", items: "SILK MATERIAL x1", total: 280000, paid: false, payMethod: "Cash" }
+            ],
+            purchases: [
+                { id: 101, date: "2026-08-25", supplier: "Global Wholesalers", item: "SILK MATERIAL (x10)", total: 2000000 },
+                { id: 102, date: "2026-08-22", supplier: "Direct Imports", item: "HANDBAG (x20)", total: 400000 }
+            ],
+            expenses: [
+                { id: 201, date: "2026-08-25", category: "Electricity / Power", amount: 25000, details: "Store Luku electricity" },
+                { id: 202, date: "2026-08-15", category: "Store Rent", amount: 150000, details: "Monthly rent" }
+            ],
+            products: [
+                { id: 1, name: "HANDBAG", stock: 12, costPrice: 20000, sellPrice: 30000, color: "#10b981" },
+                { id: 2, name: "WALLET", stock: 4, costPrice: 30000, sellPrice: 45000, color: "#059669" },
+                { id: 3, name: "SILK FABRIC", stock: 60, costPrice: 60000, sellPrice: 85000, color: "#047857" },
+                { id: 4, name: "DESIGNER SUIT", stock: 2, costPrice: 200000, sellPrice: 280000, color: "#34d399" }
+            ],
+            production: [
+                { id: 301, date: "2026-08-24", item: "Custom Fashion Dresses", quantity: 15, cost: 150000 }
+            ],
+            debts: [
+                { id: 1, person: "Grace Shop", type: "Receivable (Owes us)", amount: 280000, date: "2026-08-20" },
+                { id: 2, person: "Global Wholesalers", type: "Payable (We owe)", amount: 500000, date: "2026-08-22" }
+            ],
+            clients: [
+                { id: 1, name: "Standard Client", phone: "-" },
+                { id: 2, name: "Grace Shop", phone: "+255 712 345 678" }
+            ],
+            suppliers: [
+                { id: 1, name: "Global Wholesalers", phone: "+255 755 111 222" },
+                { id: 2, name: "Direct Imports", phone: "+255 688 333 444" }
+            ]
+        };
+
+        let currentBasket = [];
+        let isSalePaid = true;
+        let selectedPeriod = 'today';
+        let currentActiveView = 'dashboard';
+
+        function getDB() {
+            const data = localStorage.getItem('business_suite_v2_db');
+            if (data) {
+                try { return JSON.parse(data); } catch(e) { return initialDB; }
+            }
+            return initialDB;
+        }
+
+        function saveDB(db) {
+            localStorage.setItem('business_suite_v2_db', JSON.stringify(db));
+            updateDashboard();
+            renderInventoryList();
+            renderExpensesList();
+            renderDebtsList();
+            checkNotifications();
+        }
+
+        function formatMoney(num) {
+            return Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        window.onload = function() {
+            setTimeout(() => {
+                const splash = document.getElementById('splashScreen');
+                splash.style.opacity = '0';
+                setTimeout(() => splash.classList.add('hidden'), 500);
+
+                const db = getDB();
+                if (!db.currentUser || db.currentUser.trim() === "") {
+                    document.getElementById('loginModal').classList.remove('hidden');
+                } else {
+                    initializeUserUI(db.currentUser, db.currentStore || "MY BUSINESS");
+                }
+            }, 1800);
+
+            // Setup History Navigation (System back button handler)
+            window.onpopstate = function(event) {
+                if (event.state && event.state.view) {
+                    switchView(event.state.view, false);
+                } else {
+                    switchView('dashboard', false);
+                }
+            };
+            history.replaceState({ view: 'dashboard' }, '');
+        };
+
+        function initializeUserUI(user, store) {
+            document.getElementById('headerUserName').innerHTML = `<span>Welcome, ${user}</span> <i class="fa-solid fa-circle-check text-emerald-400 text-[10px]"></i>`;
+            document.getElementById('headerStoreName').innerText = store;
+            document.getElementById('userAvatar').innerText = user.charAt(0).toUpperCase();
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('saleDateInput').value = todayStr;
+
+            updateDashboard();
+            populateClientDropdown();
+            populateSupplierDropdown();
+            checkNotifications();
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUsername').value.trim();
+            const store = document.getElementById('loginStoreName').value.trim();
+            if (!user) return;
+
+            const db = getDB();
+            db.currentUser = user;
+            db.currentStore = store || "MY BUSINESS";
+            saveDB(db);
+
+            document.getElementById('loginModal').classList.add('hidden');
+            initializeUserUI(user, db.currentStore);
+        }
+
+        function promptLogout() {
+            openGeneralModal('Switch User / Logout', `
+                <div class="space-y-3 text-center">
+                    <p class="text-slate-300">Are you sure you want to log out or change user?</p>
+                    <div class="flex gap-2">
+                        <button onclick="closeGeneralModal()" class="w-1/2 py-2.5 bg-slate-800 text-slate-300 rounded-xl font-bold">Cancel</button>
+                        <button onclick="logoutUser()" class="w-1/2 py-2.5 bg-rose-600 text-white rounded-xl font-bold">Logout</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function logoutUser() {
+            const db = getDB();
+            db.currentUser = "";
+            saveDB(db);
+            closeGeneralModal();
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function confirmResetData() {
+            openGeneralModal('Reset All Data', `
+                <div class="space-y-3 text-center">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-400 text-3xl"></i>
+                    <p class="text-slate-300">Are you sure you want to restore demo data? All custom data will be reset.</p>
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="closeGeneralModal()" class="w-1/2 py-2.5 bg-slate-800 text-slate-300 rounded-xl font-bold">No</button>
+                        <button onclick="executeResetData()" class="w-1/2 py-2.5 bg-rose-600 text-white rounded-xl font-bold">Yes, Reset</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function executeResetData() {
+            localStorage.setItem('business_suite_v2_db', JSON.stringify(initialDB));
+            closeGeneralModal();
+            location.reload();
+        }
+
+        // View Navigation with Browser History Integration
+        function switchView(viewName, pushToHistory = true) {
+            if (currentActiveView === viewName) return;
+
+            document.querySelectorAll('.view-screen').forEach(el => el.classList.add('hidden'));
+
+            const targetViewId = 'view' + viewName.charAt(0).toUpperCase() + viewName.slice(1);
+            const targetEl = document.getElementById(targetViewId);
+
+            if (targetEl) {
+                targetEl.classList.remove('hidden');
+            } else {
+                document.getElementById('viewDashboard').classList.remove('hidden');
+            }
+
+            if (viewName === 'recordSales') populateClientDropdown();
+            if (viewName === 'inventory') renderInventoryList();
+            if (viewName === 'expenses') renderExpensesList();
+            if (viewName === 'debts') renderDebtsList();
+            if (viewName === 'addPurchase') populateSupplierDropdown();
+
+            currentActiveView = viewName;
+
+            if (pushToHistory) {
+                history.pushState({ view: viewName }, '');
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        // Correct Date Filter Logic for Sales, Purchases, Expenses
+        function setPeriod(period) {
+            selectedPeriod = period;
+            document.querySelectorAll('.period-btn').forEach(btn => {
+                btn.className = 'period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-emerald-400 border border-emerald-950 hover:bg-slate-800 transition';
+            });
+            const active = document.getElementById(`btn-${period}`);
+            if (active) active.className = 'period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-md shadow-emerald-950 border border-emerald-500/40 transition';
+
+            document.getElementById('periodBadgeText').innerText = period.toUpperCase();
+            updateDashboard();
+        }
+
+        function isDateInPeriod(dateStr, period) {
+            if (!dateStr) return false;
+            const itemDate = new Date(dateStr);
+            const now = new Date();
+
+            const itemYear = itemDate.getFullYear();
+            const itemMonth = itemDate.getMonth();
+            const itemDay = itemDate.getDate();
+
+            const nowYear = now.getFullYear();
+            const nowMonth = now.getMonth();
+            const nowDay = now.getDate();
+
+            if (period === 'today') {
+                return itemYear === nowYear && itemMonth === nowMonth && itemDay === nowDay;
+            } else if (period === 'week') {
+                const diffTime = Math.abs(now - itemDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                return diffDays <= 7;
+            } else if (period === 'month') {
+                return itemYear === nowYear && itemMonth === nowMonth;
+            } else if (period === 'year') {
+                return itemYear === nowYear;
+            }
+            return true;
+        }
+
+        function updateDashboard() {
+            const db = getDB();
+
+            const filteredSales = db.sales.filter(s => isDateInPeriod(s.date, selectedPeriod));
+            const filteredPurchases = db.purchases.filter(p => isDateInPeriod(p.date, selectedPeriod));
+            const filteredExpenses = db.expenses.filter(e => isDateInPeriod(e.date, selectedPeriod));
+
+            const totalSalesSum = filteredSales.reduce((a, b) => a + (b.total || 0), 0);
+            const totalPurchasesSum = filteredPurchases.reduce((a, b) => a + (b.total || 0), 0);
+            const totalExpensesSum = filteredExpenses.reduce((a, b) => a + (b.amount || 0), 0);
+
+            document.getElementById('statTotalSales').innerText = formatMoney(totalSalesSum);
+            document.getElementById('statTotalPurchases').innerText = formatMoney(totalPurchasesSum);
+            document.getElementById('statTotalExpenses').innerText = formatMoney(totalExpensesSum);
+
+            document.getElementById('clientCountText').innerText = `${db.clients.length} Registered`;
+            document.getElementById('supplierCountText').innerText = `${db.suppliers.length} Registered`;
+            document.getElementById('dashDebtCountBadge').innerText = `${db.debts.length} Active`;
+        }
+
+        function checkNotifications() {
+            const db = getDB();
+            const lowStock = db.products.filter(p => p.stock <= 5);
+            const totalDebts = db.debts.length;
+            
+            const pingDot = document.getElementById('notifBadgePing');
+            const mainDot = document.getElementById('notifBadgeDot');
+
+            if (lowStock.length > 0 || totalDebts > 0) {
+                pingDot.classList.remove('hidden');
+                mainDot.classList.remove('hidden');
+            } else {
+                pingDot.classList.add('hidden');
+                mainDot.classList.add('hidden');
+            }
+        }
+
+        function openNotificationModal() {
+            const db = getDB();
+            const lowStock = db.products.filter(p => p.stock <= 5);
+            const debts = db.debts;
+
+            if (lowStock.length === 0 && debts.length === 0) {
+                openGeneralModal('Notifications', '<p class="text-center py-6 text-slate-400">No new notifications. Everything is running smoothly!</p>');
+                return;
+            }
+
+            let html = '<div class="space-y-3">';
+            if (lowStock.length > 0) {
+                html += `
+                    <div class="p-3 bg-amber-950/40 border border-amber-500/30 rounded-xl space-y-1">
+                        <h4 class="font-bold text-amber-400 text-xs flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation"></i> Low Stock Alert (${lowStock.length})</h4>
+                        <p class="text-[10px] text-slate-300">${lowStock.map(p => p.name + ' (' + p.stock + ' left)').join(', ')}</p>
+                    </div>
+                `;
+            }
+            if (debts.length > 0) {
+                html += `
+                    <div class="p-3 bg-rose-950/40 border border-rose-500/30 rounded-xl space-y-1">
+                        <h4 class="font-bold text-rose-400 text-xs flex items-center gap-1.5"><i class="fa-solid fa-wallet"></i> Active Debts (${debts.length})</h4>
+                        <p class="text-[10px] text-slate-300">You have ${debts.length} active debts recorded in your hub.</p>
+                    </div>
+                `;
+            }
+            html += '</div>';
+            openGeneralModal('Notifications', html);
+        }
+
+        function toggleSpeedDial() {
+            const overlay = document.getElementById('speedDialOverlay');
+            const icon = document.getElementById('fabIcon');
+            if (overlay.classList.contains('hidden')) {
+                overlay.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-sm';
+            } else {
+                closeSpeedDial();
+            }
+        }
+
+        function closeSpeedDial() {
+            document.getElementById('speedDialOverlay').classList.add('hidden');
+            document.getElementById('fabIcon').className = 'fa-solid fa-plus text-sm';
+        }
+
+        function renderInventoryList() {
+            const db = getDB();
+            const listEl = document.getElementById('inventoryList');
+            document.getElementById('invCountText').innerText = db.products.length;
+
+            let totalCost = 0;
+            let totalSell = 0;
+            db.products.forEach(p => {
+                totalCost += (p.costPrice * p.stock);
+                totalSell += (p.sellPrice * p.stock);
+            });
+
+            document.getElementById('invPurchaseValText').innerText = formatMoney(totalCost);
+            document.getElementById('invSellingValText').innerText = formatMoney(totalSell);
+
+            if (db.products.length === 0) {
+                listEl.innerHTML = '<p class="text-center py-8 text-slate-500 text-xs">No registered products yet.</p>';
+                return;
+            }
+
+            listEl.innerHTML = db.products.map(p => `
+                <div class="glass-card p-3.5 rounded-2xl flex items-center justify-between hover:border-emerald-500/40 transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl font-black text-slate-950 flex items-center justify-center text-sm shadow-md" style="background-color: ${p.color || '#10b981'}">
+                            ${p.name.charAt(0)}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-xs">${p.name}</h4>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-md font-bold">${p.stock} in stock</span>
+                                <span class="text-[10px] ${p.stock > 5 ? 'text-emerald-400' : 'text-rose-400'} font-semibold">${p.stock > 5 ? 'Good Stock' : 'Low Stock'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-black text-xs text-white block">${formatMoney(p.sellPrice)} TZS</span>
+                        <span class="text-[10px] text-slate-400 block">Cost: ${formatMoney(p.costPrice)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterInventoryList() {
+            const query = document.getElementById('inventorySearch').value.toLowerCase();
+            const cards = document.querySelectorAll('#inventoryList > div');
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        function renderExpensesList() {
+            const db = getDB();
+            const listEl = document.getElementById('expensesList');
+            document.getElementById('expCountText').innerText = db.expenses.length;
+            const sum = db.expenses.reduce((a, b) => a + (b.amount || 0), 0);
+            document.getElementById('expSumText').innerText = formatMoney(sum) + ' TZS';
+
+            if (db.expenses.length === 0) {
+                listEl.innerHTML = '<p class="text-center py-8 text-slate-500 text-xs">No expenses recorded yet.</p>';
+                return;
+            }
+
+            listEl.innerHTML = db.expenses.map(e => `
+                <div class="glass-card p-3 rounded-xl flex justify-between items-center text-xs">
+                    <div>
+                        <h4 class="font-bold text-white">${e.category}</h4>
+                        <p class="text-[10px] text-slate-400">${e.details || 'No details'} | <span class="text-emerald-400">${e.date}</span></p>
+                    </div>
+                    <span class="font-extrabold text-rose-400">${formatMoney(e.amount)} TZS</span>
+                </div>
+            `).join('');
+        }
+
+        function renderDebtsList() {
+            const db = getDB();
+            const container = document.getElementById('debtsListContainer');
+            
+            if (db.debts.length === 0) {
+                container.innerHTML = '<p class="text-center py-8 text-slate-500 text-xs">No debts recorded.</p>';
+                return;
+            }
+
+            container.innerHTML = db.debts.map((d, index) => `
+                <div class="glass-card p-3.5 rounded-2xl flex items-center justify-between border-l-4 ${d.type.includes('Receivable') || d.type.includes('Tunadai') ? 'border-l-emerald-500' : 'border-l-rose-500'}">
+                    <div>
+                        <h4 class="font-bold text-white text-xs">${d.person}</h4>
+                        <span class="text-[10px] ${d.type.includes('Receivable') || d.type.includes('Tunadai') ? 'text-emerald-400' : 'text-rose-400'} font-semibold block mt-0.5">${d.type}</span>
+                        <span class="text-[9px] text-slate-500">${d.date}</span>
+                    </div>
+                    <div class="text-right flex items-center gap-3">
+                        <span class="font-black text-sm text-white block">${formatMoney(d.amount)} TZS</span>
+                        <button onclick="settleDebt(${index})" title="Mark Settled" class="px-2 py-1 bg-emerald-950 border border-emerald-800 text-emerald-400 rounded-lg text-[10px] font-bold">Settle</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function settleDebt(index) {
+            const db = getDB();
+            db.debts.splice(index, 1);
+            saveDB(db);
+        }
+
+        function populateClientDropdown() {
+            const db = getDB();
+            const select = document.getElementById('saleClientInput');
+            select.innerHTML = '<option value="">Select Client (Optional)</option>' + 
+                db.clients.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+        }
+
+        function populateSupplierDropdown() {
+            const db = getDB();
+            const select = document.getElementById('newPurSupplier');
+            if (select) {
+                select.innerHTML = db.suppliers.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+            }
+        }
+
+        function openProductSelectorModal() {
+            const db = getDB();
+            const body = `
+                <div class="space-y-2">
+                    <p class="text-[11px] text-slate-400 mb-2">Tap an item to add to basket:</p>
+                    ${db.products.map(p => `
+                        <div onclick="addToBasket(${p.id})" class="p-3 bg-slate-950 hover:bg-slate-800 rounded-xl border border-slate-800 flex justify-between items-center cursor-pointer btn-active">
+                            <div>
+                                <h4 class="font-bold text-white text-xs">${p.name}</h4>
+                                <span class="text-[10px] text-slate-400">Available Stock: ${p.stock}</span>
+                            </div>
+                            <span class="font-extrabold text-emerald-400 text-xs">${formatMoney(p.sellPrice)} TZS</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            openGeneralModal('Select Product / Service', body);
+        }
+
+        function addToBasket(productId) {
+            const db = getDB();
+            const prod = db.products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existing = currentBasket.find(i => i.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                currentBasket.push({ id: prod.id, name: prod.name, price: prod.sellPrice, qty: 1 });
+            }
+            renderBasket();
+            closeGeneralModal();
+        }
+
+        function renderBasket() {
+            const container = document.getElementById('saleBasketContainer');
+            const emptyText = document.getElementById('emptyBasketText');
+            const countBadge = document.getElementById('selectedItemCountBadge');
+
+            if (currentBasket.length === 0) {
+                container.innerHTML = '';
+                container.appendChild(emptyText);
+                emptyText.classList.remove('hidden');
+                countBadge.innerText = '0 Items';
+                updateSaleTotals(0);
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = currentBasket.map((item, index) => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+                return `
+                    <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 flex justify-between items-center">
+                        <div>
+                            <h4 class="font-bold text-white text-xs">${item.name}</h4>
+                            <span class="text-[10px] text-slate-400">${formatMoney(item.price)} TZS</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="number" min="1" value="${item.qty}" onchange="updateItemQty(${index}, this.value)" class="w-12 text-center p-1.5 border border-slate-700 rounded-lg bg-slate-950 text-white text-xs font-bold outline-none">
+                            <button type="button" onclick="removeFromBasket(${index})" class="text-rose-400 hover:text-rose-300 p-1">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            countBadge.innerText = `${currentBasket.length} Items`;
+            updateSaleTotals(subtotal);
+        }
+
+        function updateItemQty(index, qty) {
+            currentBasket[index].qty = Math.max(1, parseInt(qty) || 1);
+            renderBasket();
+        }
+
+        function removeFromBasket(index) {
+            currentBasket.splice(index, 1);
+            renderBasket();
+        }
+
+        function updateSaleTotals(subtotal) {
+            document.getElementById('saleSubtotalText').innerText = formatMoney(subtotal) + ' TZS';
+            document.getElementById('saleGrandTotalText').innerText = formatMoney(subtotal) + ' TZS';
+        }
+
+        function setPaymentStatus(status) {
+            isSalePaid = (status === 'paid');
+            const btnUnpaid = document.getElementById('btnPayUnpaid');
+            const btnPaid = document.getElementById('btnPayPaid');
+
+            if (isSalePaid) {
+                btnPaid.className = 'py-3 font-bold rounded-xl bg-emerald-600 text-white btn-active shadow-md flex items-center justify-center gap-1.5';
+                btnUnpaid.className = 'py-3 font-bold rounded-xl border border-slate-800 text-slate-400 bg-slate-900 btn-active flex items-center justify-center gap-1.5';
+            } else {
+                btnUnpaid.className = 'py-3 font-bold rounded-xl bg-amber-600 text-slate-950 font-black btn-active shadow-md flex items-center justify-center gap-1.5';
+                btnPaid.className = 'py-3 font-bold rounded-xl border border-slate-800 text-slate-400 bg-slate-900 btn-active flex items-center justify-center gap-1.5';
+            }
+        }
+
+        function saveNewSale(e) {
+            e.preventDefault();
+            if (currentBasket.length === 0) {
+                openGeneralModal('Alert', '<p class="text-slate-300 text-center">Please select at least one item.</p>');
+                return;
+            }
+
+            const db = getDB();
+            const client = document.getElementById('saleClientInput').value || 'Standard Client';
+            const date = document.getElementById('saleDateInput').value || new Date().toISOString().split('T')[0];
+            const payMethod = document.getElementById('salePayMethod').value;
+            const grandTotal = currentBasket.reduce((a, b) => a + (b.price * b.qty), 0);
+
+            db.sales.unshift({
+                id: Date.now(),
+                date,
+                client,
+                items: currentBasket.map(i => `${i.name} (x${i.qty})`).join(', '),
+                total: grandTotal,
+                paid: isSalePaid,
+                payMethod
+            });
+
+            if (!isSalePaid) {
+                db.debts.unshift({
+                    id: Date.now(),
+                    person: client,
+                    type: "Receivable (Owes us)",
+                    amount: grandTotal,
+                    date
+                });
+            }
+
+            currentBasket.forEach(bItem => {
+                const prod = db.products.find(p => p.id === bItem.id);
+                if (prod) prod.stock = Math.max(0, prod.stock - bItem.qty);
+            });
+
+            saveDB(db);
+            currentBasket = [];
+            renderBasket();
+            switchView('dashboard');
+        }
+
+        function openGeneralModal(title, contentHtml) {
+            document.getElementById('modalHeaderTitle').innerText = title;
+            document.getElementById('modalHeaderBody').innerHTML = contentHtml;
+            document.getElementById('generalModal').classList.remove('hidden');
+        }
+
+        function closeGeneralModal() {
+            document.getElementById('generalModal').classList.add('hidden');
+        }
+
+        function saveNewProduct(e) {
+            e.preventDefault();
+            const db = getDB();
+            db.products.unshift({
+                id: Date.now(),
+                name: document.getElementById('newProdName').value.toUpperCase(),
+                costPrice: parseFloat(document.getElementById('newProdCost').value) || 0,
+                sellPrice: parseFloat(document.getElementById('newProdSell').value) || 0,
+                stock: parseInt(document.getElementById('newProdStock').value) || 0,
+                color: '#10b981'
+            });
+            saveDB(db);
+            switchView('inventory');
+        }
+
+        function saveNewExpense(e) {
+            e.preventDefault();
+            const db = getDB();
+            db.expenses.unshift({
+                id: Date.now(),
+                date: new Date().toISOString().split('T')[0],
+                category: document.getElementById('newExpCat').value,
+                amount: parseFloat(document.getElementById('newExpAmount').value) || 0,
+                details: document.getElementById('newExpDetails').value
+            });
+            saveDB(db);
+            switchView('expenses');
+        }
+
+        function saveNewPurchase(e) {
+            e.preventDefault();
+            const db = getDB();
+            db.purchases.unshift({
+                id: Date.now(),
+                date: new Date().toISOString().split('T')[0],
+                supplier: document.getElementById('newPurSupplier').value || 'Standard Supplier',
+                item: document.getElementById('newPurItem').value,
+                total: parseFloat(document.getElementById('newPurTotal').value) || 0
+            });
+            saveDB(db);
+            switchView('dashboard');
+        }
+
+        function saveNewProduction(e) {
+            e.preventDefault();
+            const db = getDB();
+            db.production.unshift({
+                id: Date.now(),
+                date: new Date().toISOString().split('T')[0],
+                item: document.getElementById('newProdItem').value,
+                quantity: parseInt(document.getElementById('newProdQty').value) || 1,
+                cost: parseFloat(document.getElementById('newProdCost').value) || 0
+            });
+            saveDB(db);
+            switchView('dashboard');
+        }
+
+        function saveNewDebt(e) {
+            e.preventDefault();
+            const db = getDB();
+            db.debts.unshift({
+                id: Date.now(),
+                person: document.getElementById('newDebtPerson').value,
+                type: document.getElementById('newDebtType').value,
+                amount: parseFloat(document.getElementById('newDebtAmount').value) || 0,
+                date: new Date().toISOString().split('T')[0]
+            });
+            saveDB(db);
+            switchView('debts');
+        }
+
+        function openClientsModal() {
+            const db = getDB();
+            const html = `
+                <div class="space-y-2">
+                    ${db.clients.map(c => `
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-white">${c.name}</h4>
+                                <span class="text-[10px] text-slate-400">${c.phone}</span>
+                            </div>
+                            <i class="fa-solid fa-phone text-emerald-400"></i>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            openGeneralModal('Registered Clients', html);
+        }
+
+        function openSuppliersModal() {
+            const db = getDB();
+            const html = `
+                <div class="space-y-2">
+                    ${db.suppliers.map(s => `
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-white">${s.name}</h4>
+                                <span class="text-[10px] text-slate-400">${s.phone}</span>
+                            </div>
+                            <i class="fa-solid fa-truck text-amber-400"></i>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            openGeneralModal('Registered Suppliers', html);
+        }
+
+        function openProfitLossModal() {
+            const db = getDB();
+            const totalSales = db.sales.reduce((a, b) => a + (b.total || 0), 0);
+            const totalPurchases = db.purchases.reduce((a, b) => a + (b.total || 0), 0);
+            const totalExpenses = db.expenses.reduce((a, b) => a + (b.amount || 0), 0);
+            const netProfit = totalSales - (totalPurchases + totalExpenses);
+
+            const html = `
+                <div class="space-y-3">
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                        <div class="flex justify-between text-slate-300">
+                            <span>Total Revenue (Sales)</span>
+                            <span class="font-bold text-emerald-400">+${formatMoney(totalSales)}</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Stock Purchases</span>
+                            <span class="font-bold text-amber-400">-${formatMoney(totalPurchases)}</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Total Expenses</span>
+                            <span class="font-bold text-rose-400">-${formatMoney(totalExpenses)}</span>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl ${netProfit >= 0 ? 'bg-emerald-950/80 border border-emerald-500/40 text-emerald-400' : 'bg-rose-950/80 border border-rose-500/40 text-rose-400'} text-center">
+                        <span class="text-[10px] uppercase tracking-wider font-bold block text-slate-300">Net Profit</span>
+                        <h2 class="text-xl font-black mt-1">${formatMoney(netProfit)} TZS</h2>
+                    </div>
+                </div>
+            `;
+            openGeneralModal('Profit & Loss Report', html);
+        }
+
+        function openCashFlowModal() {
+            const db = getDB();
+            const inFlow = db.sales.filter(s => s.paid).reduce((a, b) => a + (b.total || 0), 0);
+            const outFlow = db.expenses.reduce((a, b) => a + (b.amount || 0), 0) + db.purchases.reduce((a, b) => a + (b.total || 0), 0);
+
+            const html = `
+                <div class="space-y-3">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="p-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl">
+                            <span class="text-[9px] text-emerald-300 font-bold block uppercase">Cash Inflow</span>
+                            <span class="text-sm font-black text-emerald-400">${formatMoney(inFlow)} TZS</span>
+                        </div>
+                        <div class="p-3 bg-rose-950/40 border border-rose-500/30 rounded-xl">
+                            <span class="text-[9px] text-rose-300 font-bold block uppercase">Cash Outflow</span>
+                            <span class="text-sm font-black text-rose-400">${formatMoney(outFlow)} TZS</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            openGeneralModal('Cash Flow Report', html);
+        }
+
+        function openSalesReportDetail() {
+            const db = getDB();
+            const html = `
+                <div class="space-y-2">
+                    ${db.sales.map(s => `
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                            <div>
+                                <h4 class="font-bold text-white">${s.items}</h4>
+                                <span class="text-[10px] text-slate-400">${s.client} | ${s.date}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-bold text-emerald-400 block">${formatMoney(s.total)} TZS</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded font-bold ${s.paid ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'}">${s.paid ? 'Paid' : 'Unpaid'}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            openGeneralModal('All Sales Report', html);
+        }
+
+        function openPurchasesReportDetail() {
+            const db = getDB();
+            const html = `
+                <div class="space-y-2">
+                    ${db.purchases.map(p => `
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                            <div>
+                                <h4 class="font-bold text-white">${p.item}</h4>
+                                <span class="text-[10px] text-slate-400">${p.supplier} | ${p.date}</span>
+                            </div>
+                            <span class="font-bold text-amber-400">${formatMoney(p.total)} TZS</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            openGeneralModal('All Purchases Report', html);
+        }
+
+        function openStoreSelectorModal() {
+            const db = getDB();
+            openGeneralModal('Current Store', `<p class="text-center py-4 text-slate-300">Active Business:<br><strong class="text-emerald-400 text-sm">${db.currentStore || 'MY BUSINESS'}</strong></p>`);
+        }
+    </script>
+</body>
+</html>
